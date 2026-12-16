@@ -1,0 +1,30 @@
+.hero {
+  padding-block: 11rem 6rem;
+  background:
+    linear-gradient(rgba(27, 27, 27, 0.88), rgba(27, 27, 27, 0.92)),
+    url('../../assets/hero.png') center / cover no-repeat,
+    var(--color-bg);
+}
+
+.title {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.text {
+  max-width: 40rem;
+  margin-top: 1.2rem;
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+
+.withImage {
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+    var(--image) center / cover no-repeat,
+    var(--color-bg);
+}
+
+.centered { padding-block: 11rem 4rem; text-align: center; }
+.centered .text { margin-inline: auto; }

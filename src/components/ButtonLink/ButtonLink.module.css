@@ -1,0 +1,17 @@
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.button:hover { transform: translateY(-2px); }
+
+.accent  { background: var(--color-accent); color: var(--color-ink); }
+.dark    { background: var(--color-ink); color: var(--color-text); }
+.outline { border-color: var(--color-text); color: var(--color-text); }
+.outline:hover { background: rgba(255, 255, 255, 0.1); }

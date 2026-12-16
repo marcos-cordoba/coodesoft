@@ -1,0 +1,36 @@
+.section { padding-block: 4rem 5rem; background: #ffffff; color: var(--color-ink); }
+
+.header { margin-bottom: 3.5rem; text-align: center; }
+.kicker { color: var(--color-accent); font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 500; }
+.title { margin-top: 0.7rem; font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 600; }
+
+.viewport {
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y; /* el scroll vertical sigue funcionando con el dedo */
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.viewport[data-dragging='true'] { cursor: grabbing; }
+
+.track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+
+/* margin y no gap: así el ancho total es exactamente N copias iguales */
+.item { flex: none; margin-inline-end: 4.5rem; }
+
+.logo {
+  display: block;
+  width: auto;
+  max-width: 14rem;
+  height: 5rem;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}

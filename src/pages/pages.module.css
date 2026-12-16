@@ -1,0 +1,6 @@
+.lead { max-width: 40rem; color: var(--color-muted); font-size: 1.1rem; line-height: 1.8; }
+
+.list { display: grid; gap: 1rem; font-size: 1.05rem; line-height: 1.7; }
+.list a { text-decoration: underline; text-underline-offset: 3px; }
+
+.actions { margin-top: 2rem; }

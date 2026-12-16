@@ -1,0 +1,22 @@
+.section { padding-block: 4rem; background: #ffffff; color: var(--color-ink); }
+
+.container {
+  --container-width: 960px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.kicker { color: var(--color-accent); font-size: 1rem; font-weight: 500; }
+.title { margin-block: 0.6rem 1.5rem; font-size: clamp(1.6rem, 2.6vw, 2rem); font-weight: 500; line-height: 1.25; }
+.text { margin-bottom: 1.2rem; color: var(--color-muted); font-size: 0.9rem; line-height: 1.9; }
+
+.values { display: grid; gap: 1.6rem; align-content: start; padding-top: 3.5rem; }
+.value { display: flex; gap: 1rem; align-items: flex-start; }
+.valueTitle { font-size: 1.15rem; font-weight: 600; }
+.valueText { margin-top: 0.4rem; color: var(--color-muted); font-size: 0.85rem; line-height: 1.8; }
+
+@media (max-width: 768px) {
+  .container { grid-template-columns: 1fr; gap: 2rem; }
+  .values { padding-top: 0; }
+}

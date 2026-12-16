@@ -1,0 +1,5 @@
+.section {
+  padding-block: 4rem 6rem;
+  background: #ffffff;
+  color: var(--color-ink);
+}

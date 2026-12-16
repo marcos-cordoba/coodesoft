@@ -1,0 +1,58 @@
+.header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 10;
+}
+
+.skipLink {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.6rem 1rem;
+  background: var(--color-accent);
+  color: var(--color-ink);
+  border-radius: 8px;
+}
+.skipLink:focus-visible { top: 1rem; }
+
+.topBar { border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
+
+.topBarInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.9rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.4rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+
+.phone { color: var(--color-accent); font-size: 0.85rem; }
+
+.social { display: flex; gap: 1rem; color: var(--color-accent); }
+.social a { display: block; }
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-block: 1.2rem;
+}
+
+.navList { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; }
+
+.navLink { font-size: 0.95rem; padding: 0.3rem 0; }
+.navLink[aria-current='page'] { color: var(--color-accent); }
+
+@media (max-width: 640px) {
+  .phone { display: none; }
+}

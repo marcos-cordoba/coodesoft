@@ -1,0 +1,64 @@
+.section { background: #ffffff; color: var(--color-ink); }
+
+.header { padding-block: 5rem 2.5rem; text-align: center; }
+.kicker { color: var(--color-accent); font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 500; }
+.title { margin-top: 0.7rem; font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 600; }
+
+.band { padding-block: 0.6rem 3rem; background: #f4f4f4; }
+.container { --container-width: 960px; }
+
+/* ---------- Pestañas ---------- */
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+
+.tab {
+  padding: 0.75rem 1.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #444444;
+  font: inherit;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.tab:hover { background: #ebebeb; }
+
+.tab[aria-selected='true'] {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+/* ---------- Paneles (apilados en la misma celda) ---------- */
+.panels { display: grid; margin-top: 2.5rem; }
+
+.panel {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) 1fr;
+  gap: 1.8rem;
+  align-items: start;
+  opacity: 0;
+  visibility: hidden; /* también lo saca del orden de tabulación y de los lectores de pantalla */
+  transform: translateY(14px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.panel[data-active='true'] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.45s ease 0.15s, transform 0.45s ease 0.15s, visibility 0s;
+}
+
+.image { display: block; width: 100%; height: auto; background: #e6e6e6; }
+
+.name { font-size: 1.6rem; font-weight: 500; }
+.text { margin-top: 0.8rem; color: var(--color-muted); font-size: 0.9rem; line-height: 1.8; }
+.text + .text { margin-top: 0.3rem; }
+
+@media (max-width: 640px) {
+  .panel { grid-template-columns: 1fr; }
+}

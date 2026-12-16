@@ -1,0 +1,78 @@
+.section {
+  padding-bottom: 4rem;
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+.container { --container-width: 960px; }
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Sube 5rem para montarse sobre el borde del hero */
+.card {
+  position: relative;
+  margin-top: -5rem;
+  padding: 2.5rem;
+  background: var(--color-accent);
+}
+
+.title { font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 500; line-height: 1.25; }
+.subtitle { margin-block: 1.5rem 1rem; font-size: 1.2rem; font-weight: 500; }
+.text { margin-bottom: 2rem; font-size: 0.85rem; line-height: 1.85; }
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin: 0;
+  background: var(--color-line);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+}
+
+.stat { 
+  padding: 2.5rem; 
+  background: #ffffff; 
+}
+
+.statValue, .statText {
+  transform-origin: left center;
+  transition: transform 0.25s ease;
+}
+
+.statValue { 
+  font-size: 1.5rem; 
+  font-weight: 500; 
+}
+
+.statText { 
+  margin: 0.9rem 0 0; 
+  color: var(--color-muted); 
+  font-size: 0.8rem; 
+  line-height: 2; 
+}
+
+@media (hover: hover) {
+  .stat:hover .statValue,
+  .stat:hover .statText {
+    transform: scale(1.1);
+  }
+}
+
+@media (max-width: 768px) {
+  .intro { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 420px) {
+  .stats { grid-template-columns: 1fr; }
+}
+
+@media (hover: hover) {
+  .stat:hover .statValue,
+  .stat:hover .statText {
+    transform: scale(1.1);
+  }
+}
