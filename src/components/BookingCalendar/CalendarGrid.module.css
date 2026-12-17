@@ -1,0 +1,40 @@
+.nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.month { font-size: 1.15rem; font-weight: 600; }
+
+.navButton {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.navButton:hover:not(:disabled) { background: #ebebeb; }
+.navButton:disabled { opacity: 0.35; cursor: default; }
+
+.table { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
+
+.weekday { padding-block: 0.4rem; color: var(--color-muted); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; }
+
+.cell { padding: 0; text-align: center; }
+
+.day {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.day:hover:not(:disabled) { background: #ebebeb; }
+.day[aria-pressed='true'],
+.day[aria-pressed='true']:hover { background: var(--color-accent); font-weight: 600; }
+.day:disabled { background: transparent; color: #b0b0b0; cursor: default; }

@@ -332,3 +332,16 @@ export const CONTACT_PAGE = {
   mapTitle: 'Mapa con la ubicación de la oficina en Tandil',
   cta: { label: 'Contactanos', href: `mailto:${FOOTER.work.email}` },
 };
+
+export const BOOKING = {
+  kicker: 'Agendá una reunión',
+  title: 'Reservá tu turno',
+  intro: 'Elegí un día y un horario, y te confirmamos la reunión por WhatsApp.',
+  // TODO: poné el número de WhatsApp de Coodesoft (formato internacional, sin "+" ni espacios).
+  // Para celulares de Argentina: 54 + 9 + código de área + número. Ej: 5492494123456
+  whatsappNumber: '5492494288778',
+  weekdays: [1, 2, 3, 4, 5], // días en los que se atiende (0 = domingo ... 6 = sábado)
+  slots: ['09:00', '10:00', '11:00', '14:00', '15:00', '16:00'],
+  minDaysAhead: 1, // con cuántos días de anticipación como mínimo
+  maxDaysAhead: 60, // hasta cuántos días hacia adelante se puede reservar
+};
