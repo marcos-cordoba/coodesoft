@@ -219,7 +219,7 @@ export const ABOUT_PAGE = {
       { id: 'vial-agro', name: 'Vial Agro' },
       { id: 'econtrol', name: 'Econtrol' },
       { id: 'psa', name: 'PSA' },
-      { id: 'polcecal', name: 'Polcecal' },
+      { id: 'cliente-4', name: 'Cliente' },
       { id: 'languyu', name: 'Languyú' },
       { id: 'periferia', name: 'Periferia' },
       { id: 'la-grappa', name: 'La Grappa Contenidos' },
@@ -340,8 +340,5 @@ export const BOOKING = {
   // TODO: poné el número de WhatsApp de Coodesoft (formato internacional, sin "+" ni espacios).
   // Para celulares de Argentina: 54 + 9 + código de área + número. Ej: 5492494123456
   whatsappNumber: '5492494288778',
-  weekdays: [1, 2, 3, 4, 5], // días en los que se atiende (0 = domingo ... 6 = sábado)
-  slots: ['09:00', '10:00', '11:00', '14:00', '15:00', '16:00'],
-  minDaysAhead: 1, // con cuántos días de anticipación como mínimo
-  maxDaysAhead: 60, // hasta cuántos días hacia adelante se puede reservar
+  // Los días y horarios de atención se configuran en server/rules.mjs
 };

@@ -48,3 +48,14 @@ export const formatMonthTitle = (date: Date): string =>
 
 export const formatLongDate = (date: Date): string =>
   new Intl.DateTimeFormat(LOCALE, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+
+const pad = (value: number): string => String(value).padStart(2, '0');
+
+/** "YYYY-MM-DD" con la fecha local (toISOString usaría UTC y puede correr un día). */
+export const toDateKey = (date: Date): string =>
+  `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+
+export function parseDateKey(dateKey: string): Date {
+  const [year = 1970, month = 1, day = 1] = dateKey.split('-').map(Number);
+  return new Date(year, month - 1, day);
+}

@@ -92,3 +92,24 @@ textarea.input { resize: vertical; }
 @media (max-width: 768px) {
   .card { grid-template-columns: 1fr; padding: 1.2rem; gap: 2rem; }
 }
+
+/* ---------- Estados de carga y error ---------- */
+.status { padding: 2rem; background: #f4f4f4; color: var(--color-muted); line-height: 1.8; text-align: center; }
+.status a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.retry {
+  margin-block: 0.5rem 1rem;
+  padding: 0.7rem 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.error { padding: 0.8rem 1rem; border-left: 4px solid #d33; background: #ffffff; font-size: 0.9rem; line-height: 1.6; }
+
+/* Horario ocupado */
+.slot:disabled { background: transparent; color: #b0b0b0; text-decoration: line-through; cursor: not-allowed; }

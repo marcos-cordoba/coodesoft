@@ -8,4 +8,10 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  server: {
+    proxy: {
+      // Todo lo que empiece con /api lo atiende el servidor de reservas (server/index.ts)
+      '/api': 'http://localhost:3001',
+    },
+  },
 })
