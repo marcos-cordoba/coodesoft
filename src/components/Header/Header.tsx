@@ -1,10 +1,29 @@
-import { Link, NavLink } from 'react-router';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router';
 import ButtonLink from '../ButtonLink/ButtonLink';
 import SocialIcon from '../SocialIcon/SocialIcon';
 import { COMPANY, NAV_ITEMS, REPOS_LINK, SOCIAL_LINKS } from '../../data/siteContent';
 import styles from './Header.module.css';
 
 export default function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+  const [prevPathname, setPrevPathname] = useState(pathname);
+
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setMenuOpen(false);
+  }
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
+
   return (
     <header className={styles.header}>
       <a className={styles.skipLink} href="#contenido">
@@ -36,20 +55,48 @@ export default function Header() {
         </div>
       </div>
 
-      <nav className={`container ${styles.nav}`} aria-label="Principal">
-        <ul className={styles.navList}>
-          {NAV_ITEMS.map(({ path, label }) => (
-            <li key={path}>
-              <NavLink to={path} end={path === '/'} className={styles.navLink}>
-                {label}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-        <ButtonLink href={REPOS_LINK.href} variant="accent" external>
-          {REPOS_LINK.label}
-        </ButtonLink>
-      </nav>
+      <div className={`container ${styles.navBar}`}>
+        <button
+          type="button"
+          className={styles.menuButton}
+          aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+          aria-expanded={menuOpen}
+          aria-controls="main-nav"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span className={styles.menuIcon} aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
+        </button>
+
+        <nav
+          id="main-nav"
+          className={`${styles.nav} ${menuOpen ? styles.navOpen : ''}`}
+          aria-label="Principal"
+        >
+          <ul className={styles.navList}>
+            {NAV_ITEMS.map(({ path, label }) => (
+              <li key={path}>
+                <NavLink
+                  to={path}
+                  end={path === '/'}
+                  className={styles.navLink}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+          <div className={styles.navAction}>
+            <ButtonLink href={REPOS_LINK.href} variant="accent" external>
+              {REPOS_LINK.label}
+            </ButtonLink>
+          </div>
+        </nav>
+      </div>
     </header>
   );
 }

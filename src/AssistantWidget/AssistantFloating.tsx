@@ -1,13 +1,12 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import MascotAvatar from './MascotAvatar';
-import { MOODS } from './constants';
+import { FAQ_ITEMS, MOODS } from './constants';
 import { useAssistant } from './AssistantContext';
 import { useEyeTracking } from './useEyeTracking';
 import styles from './AssistantFloating.module.css';
 
 /**
- * Coody flotante en la esquina inferior izquierda.
- * Cerrado: duerme. Al tocarlo: despierta y abre un panel con el mensaje y un input.
+ * Coody flotante. Cerrado: ícono. Abierto: chat con preguntas frecuentes.
  */
 export default function AssistantFloating() {
   const [isOpen, setIsOpen] = useState(false);
@@ -20,26 +19,29 @@ export default function AssistantFloating() {
   const panelId = `${baseId}-panel`;
   const inputId = `${baseId}-input`;
 
-  const { mood, message, variant, setStateImmediately, handleLogoInteraction, handlePromptSubmit } = useAssistant();
+  const { mood, message, variant, setStateImmediately, handleLogoInteraction, handlePromptSubmit, askFaq } = useAssistant();
 
   useEyeTracking(svgRef, mood !== MOODS.SLEEPING);
 
   useEffect(() => {
-    if (isOpen) inputRef.current?.focus();
+    if (isOpen) inputRef.current?.focus({ preventScroll: true });
   }, [isOpen]);
 
   const openPanel = () => {
     setIsOpen(true);
-    handleLogoInteraction(); // estaba dormido: despierta con su reacción
+    handleLogoInteraction();
   };
 
   const closePanel = () => {
     setIsOpen(false);
+    setInputText('');
     setStateImmediately(MOODS.SLEEPING);
-    avatarButtonRef.current?.focus();
+    if (window.matchMedia('(min-width: 641px)').matches) {
+      avatarButtonRef.current?.focus();
+    }
   };
 
-  const handleAvatarClick = () => (isOpen ? handleLogoInteraction() : openPanel());
+  const handleAvatarClick = () => (isOpen ? closePanel() : openPanel());
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'Escape' && isOpen) closePanel();
@@ -51,28 +53,47 @@ export default function AssistantFloating() {
   };
 
   return (
-    <div className={styles.floating} onKeyDown={handleKeyDown}>
+    <div className={styles.floating} data-open={isOpen ? 'true' : 'false'} onKeyDown={handleKeyDown}>
       {isOpen && (
-        <section id={panelId} className={styles.panel} aria-label="Asistente Coody">
+        <section id={panelId} className={styles.panel} aria-label="Chat con Coody">
           <header className={styles.header}>
-            <span className={styles.title}>Coody</span>
+            <div className={styles.headerInfo}>
+              <span className={styles.title}>Coody</span>
+              <span className={styles.subtitle}>Asistente de Coodesoft</span>
+            </div>
             <button
               type="button"
               className={styles.closeButton}
               onClick={closePanel}
-              aria-label="Cerrar asistente"
+              aria-label="Cerrar chat"
             >
               ×
             </button>
           </header>
 
-          <div className={styles.bubble} role="status" aria-live="polite">
-            {message}
+          <div className={styles.chatBody}>
+            <div className={styles.bubble} role="status" aria-live="polite">
+              {message}
+            </div>
+
+            <p className={styles.prompt}>Preguntas frecuentes</p>
+            <div className={styles.faqList}>
+              {FAQ_ITEMS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={styles.faqButton}
+                  onClick={() => askFaq(item.question, item.answer)}
+                >
+                  {item.question}
+                </button>
+              ))}
+            </div>
           </div>
 
           <form onSubmit={handleSubmit} className={styles.form}>
             <label htmlFor={inputId} className={styles.srOnly}>
-              Mensaje para Coody
+              Escribí tu pregunta
             </label>
             <input
               ref={inputRef}
@@ -80,10 +101,11 @@ export default function AssistantFloating() {
               type="text"
               value={inputText}
               onChange={(event) => setInputText(event.target.value)}
-              placeholder="Escribí tu consulta..."
+              placeholder="Escribí una pregunta..."
               className={styles.input}
+              autoComplete="off"
             />
-            <button type="submit" className={styles.primaryButton}>
+            <button type="submit" className={styles.sendButton} aria-label="Enviar pregunta">
               Enviar
             </button>
           </form>
@@ -98,6 +120,7 @@ export default function AssistantFloating() {
         onInteract={handleAvatarClick}
         aria-expanded={isOpen}
         aria-controls={isOpen ? panelId : undefined}
+        aria-label={isOpen ? 'Cerrar chat con Coody' : 'Abrir chat con Coody'}
       />
     </div>
   );

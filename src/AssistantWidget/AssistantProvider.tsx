@@ -25,7 +25,7 @@ export function AssistantProvider({ variant = VARIANTS.CLASSIC, children }: Assi
     [startReaction, variant]
   );
 
-  const { mood, message, setStateImmediately, handleLogoInteraction, handlePromptSubmit } = controller;
+  const { mood, message, setStateImmediately, handleLogoInteraction, handlePromptSubmit, askFaq } = controller;
 
   const value = useMemo<AssistantContextValue>(
     () => ({
@@ -34,13 +34,14 @@ export function AssistantProvider({ variant = VARIANTS.CLASSIC, children }: Assi
       setStateImmediately,
       handleLogoInteraction,
       handlePromptSubmit,
+      askFaq,
       startReaction,
       endReaction,
       variant,
       react,
       calmDown: endReaction,
     }),
-    [mood, message, setStateImmediately, handleLogoInteraction, handlePromptSubmit, startReaction, endReaction, variant, react]
+    [mood, message, setStateImmediately, handleLogoInteraction, handlePromptSubmit, askFaq, startReaction, endReaction, variant, react]
   );
 
   return <AssistantContext value={value}>{children}</AssistantContext>;

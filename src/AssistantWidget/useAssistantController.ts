@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { MESSAGES, MOODS, TIMINGS, VARIANTS, type Mood, type Variant } from './constants';
+import { FAQ_ITEMS, MESSAGES, MOODS, TIMINGS, VARIANTS, type Mood, type Variant } from './constants';
 
 interface AssistantState {
   mood: Mood;
@@ -10,6 +10,25 @@ const initialState: AssistantState = {
   mood: MOODS.SLEEPING,
   message: MESSAGES.preset[MOODS.SLEEPING],
 };
+
+function answerFor(text: string): string {
+  const normalized = text.toLowerCase();
+  const match = FAQ_ITEMS.find(
+    (item) => normalized.includes(item.question.toLowerCase()) || normalized.includes(item.id.replace('-', ' '))
+  );
+  if (match) return match.answer;
+
+  const byKeyword = FAQ_ITEMS.find((item) => {
+    if (item.id === 'servicios') return /(servicio|hacen|ofrecen)/.test(normalized);
+    if (item.id === 'que-es') return /(qu[eé] es|coodesoft|cooperativa|quienes)/.test(normalized);
+    if (item.id === 'software-libre') return /(software libre|libre|licencia)/.test(normalized);
+    if (item.id === 'equipo') return /(cu[aá]ntos|equipo|integrantes|personas|son)/.test(normalized);
+    if (item.id === 'contacto') return /(contact|mail|correo|tel[eé]fono|llamar|escribir)/.test(normalized);
+    return false;
+  });
+
+  return byKeyword?.answer ?? MESSAGES.fallback;
+}
 
 export function useAssistantController(variant: Variant) {
   const [state, setState] = useState<AssistantState>(initialState);
@@ -96,11 +115,31 @@ export function useAssistantController(variant: Variant) {
     (text: string): boolean => {
       const trimmed = text.trim();
       if (!trimmed) return false;
+      const answer = answerFor(trimmed);
 
-      setTemporaryMood(MOODS.THINKING, MESSAGES.thinkingAbout(trimmed), MOODS.TALKING, TIMINGS.thinkingMs);
+      clearScheduledTransition();
+      reactionRef.current = null;
+      setState({ mood: MOODS.THINKING, message: MESSAGES.preset[MOODS.THINKING] });
+      timeoutRef.current = window.setTimeout(() => {
+        timeoutRef.current = null;
+        setState({ mood: MOODS.TALKING, message: answer });
+      }, TIMINGS.thinkingMs);
       return true;
     },
-    [setTemporaryMood]
+    [clearScheduledTransition]
+  );
+
+  const askFaq = useCallback(
+    (question: string, answer: string) => {
+      clearScheduledTransition();
+      reactionRef.current = null;
+      setState({ mood: MOODS.THINKING, message: question });
+      timeoutRef.current = window.setTimeout(() => {
+        timeoutRef.current = null;
+        setState({ mood: MOODS.TALKING, message: answer });
+      }, TIMINGS.thinkingMs);
+    },
+    [clearScheduledTransition]
   );
 
   return {
@@ -109,6 +148,7 @@ export function useAssistantController(variant: Variant) {
     setStateImmediately,
     handleLogoInteraction,
     handlePromptSubmit,
+    askFaq,
     startReaction,
     endReaction,
   };
